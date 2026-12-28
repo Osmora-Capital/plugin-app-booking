@@ -1,0 +1,52 @@
+{
+	"name": "@osmoramails/plugin-app-booking",
+	"version": "1.0.2",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./routes": "./src/routes.ts",
+		"./pages": "./src/pages.tsx"
+	},
+	"osmoramails": {
+		"id": "app-booking",
+		"name": "Booking",
+		"description": "Public booking pages and availability.",
+		"kind": "app",
+		"legacy": true,
+		"requires": {},
+		"uses": {
+			"app-calendar": "^1.0.0"
+		},
+		"osmoramails": ">=0.5.0",
+		"capabilities": [],
+		"tables": [
+			"booking_confirmation_templates",
+			"booking_events",
+			"bookings"
+		],
+		"app": {
+			"href": "/booking",
+			"labelKey": "calendar.bookings",
+			"menu": true,
+			"order": 30,
+			"account": "calendarEnabled",
+			"routes": [
+				"booking",
+				"public/booking"
+			],
+			"pages": [
+				"/booking",
+				"/book",
+				"/c"
+			]
+		},
+		"sdk": "^1.0.0",
+		"isolated": true,
+		"repository": "Osmora-Capital/plugin-app-booking"
+	},
+	"dependencies": {
+		"@osmoramails/plugin-sdk": "*"
+	},
+	"license": "SEE LICENSE IN LICENSE"
+}
